@@ -18,6 +18,7 @@ import { allLessonIndices, allPhraseIndices, pickRandomIndices } from '@/functio
 import { saveLessonIndices } from '@/functions/lessonSession';
 import { usePhraseSelection } from '@/hooks/usePhraseSelection';
 import { useThaiVisibility } from '@/hooks/useThaiVisibility';
+import { CardGrid } from '@/components/CardGrid/CardGrid';
 
 type Props = {
 	category: MyPhraseCategoryView;
@@ -61,7 +62,7 @@ export function MyPhraseDetail({ category }: Props) {
 						onAllSelectedChange={setAllPhrasesSelected}
 					/>
 					{category.phrases.length > 0 && (
-						<Stack size={2} variant="ul">
+						<CardGrid>
 							{category.phrases.map((phrase, index) => (
 								<Card
 									key={`${phrase.fieldId}-${index}`}
@@ -86,7 +87,7 @@ export function MyPhraseDetail({ category }: Props) {
 									</PhraseDetailCardSelect>
 								</Card>
 							))}
-						</Stack>
+						</CardGrid>
 					)}
 					<PhraseDetailStickyBar
 						canStartSelected={canStartSelected}
