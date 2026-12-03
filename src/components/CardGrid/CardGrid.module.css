@@ -1,0 +1,12 @@
+.root {
+  display: grid;
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 640px) {
+    gap: calc(var(--spacing-2) * 1px);
+  }
+	@media (max-width: 639px) {
+		gap: calc(var(--calc-sp) * var(--spacing-2));
+	}
+}
