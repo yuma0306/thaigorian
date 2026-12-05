@@ -37,8 +37,8 @@ export function WordFieldCard({
 			<Stack variant="div" size={1}>
 				<CategoryTextField
 					id={`word-${wordId}`}
-					inputLabel="Term"
-					placeholder="Phrase"
+					inputLabel="Thai"
+					placeholder="Thai"
 					name={`phrases.${phraseIndex}.words.${wordIndex}.word`}
 					control={control}
 					labelAction={
@@ -55,9 +55,16 @@ export function WordFieldCard({
 					}
 				/>
 				<CategoryTextField
+					id={`word-english-${wordId}`}
+					inputLabel="English"
+					placeholder="English"
+					name={`phrases.${phraseIndex}.words.${wordIndex}.english`}
+					control={control}
+				/>
+				<CategoryTextField
 					id={`word-meaning-${wordId}`}
-					inputLabel="Term meaning"
-					placeholder="Meaning"
+					inputLabel="Japanese"
+					placeholder="Japanese"
 					name={`phrases.${phraseIndex}.words.${wordIndex}.meaning`}
 					control={control}
 				/>

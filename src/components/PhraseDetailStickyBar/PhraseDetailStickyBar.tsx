@@ -8,10 +8,12 @@ type Props = {
 	canStartSelected: boolean;
 	hasPhrases: boolean;
 	hideThai: boolean;
+	hideEnglish?: boolean;
 	hideMeaning?: boolean;
 	onStartRandomLesson: () => void;
 	onStartAllLesson: () => void;
 	onToggleHideThai: () => void;
+	onToggleHideEnglish?: () => void;
 	onToggleHideMeaning?: () => void;
 };
 
@@ -19,10 +21,12 @@ export function PhraseDetailStickyBar({
 	canStartSelected,
 	hasPhrases,
 	hideThai,
+	hideEnglish = false,
 	hideMeaning = false,
 	onStartRandomLesson,
 	onStartAllLesson,
 	onToggleHideThai,
+	onToggleHideEnglish,
 	onToggleHideMeaning
 }: Props) {
 	return (
@@ -30,11 +34,18 @@ export function PhraseDetailStickyBar({
 			<div className={styles.toggles}>
 				<ScrollToEdgeButton direction="top" />
 				<ScrollToEdgeButton direction="bottom" />
-				<ToggleRevealButton label="Phrase" expanded={!hideThai} onClick={onToggleHideThai} />
+				<ToggleRevealButton label="TH" expanded={!hideThai} onClick={onToggleHideThai} />
+				{onToggleHideEnglish && (
+					<ToggleRevealButton
+						expanded={!hideEnglish}
+						label="EN"
+						onClick={onToggleHideEnglish}
+					/>
+				)}
 				{onToggleHideMeaning && (
 					<ToggleRevealButton
 						expanded={!hideMeaning}
-						label="Meaning"
+						label="JP"
 						onClick={onToggleHideMeaning}
 					/>
 				)}

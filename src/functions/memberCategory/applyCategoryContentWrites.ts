@@ -22,6 +22,7 @@ export async function insertPhrases(
 				user_id: userId,
 				category_id: categoryId,
 				phrase: phrase.phrase,
+				english: phrase.english,
 				meaning: phrase.meaning,
 				note: phrase.note,
 				sort_order: phrase.sortOrder
@@ -63,6 +64,7 @@ export async function insertWords(
 		user_id: userId,
 		phrase_id: idsByFieldId[word.phraseFieldId] ?? word.phraseFieldId,
 		word: word.word,
+		english: word.english,
 		meaning: word.meaning,
 		sort_order: word.sortOrder
 	}));

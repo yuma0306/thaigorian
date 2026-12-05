@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Card } from '@/components/Card/Card';
 import { Crumbs } from '@/components/Crumbs/Crumbs';
@@ -26,7 +27,16 @@ type Props = {
 
 export function MyPhraseDetail({ category }: Props) {
 	const router = useRouter();
-	const { hideThai, hideMeaning, toggleHideThai, toggleHideMeaning } = useThaiVisibility();
+	const [showThai, setShowThai] = useState(true);
+	const [showEnglish, setShowEnglish] = useState(true);
+	const {
+		hideThai,
+		hideEnglish,
+		hideMeaning,
+		toggleHideThai,
+		toggleHideEnglish,
+		toggleHideMeaning
+	} = useThaiVisibility();
 	const { selectedIndices, allSelected, isSelected, togglePhrase, setAllPhrasesSelected } =
 		usePhraseSelection(category.phrases.length);
 	const canStartSelected = selectedIndices.length > 0;
@@ -60,6 +70,10 @@ export function MyPhraseDetail({ category }: Props) {
 					<PhraseDetailToolbar
 						allSelected={allSelected}
 						onAllSelectedChange={setAllPhrasesSelected}
+						showThai={showThai}
+						onShowThaiChange={setShowThai}
+						showEnglish={showEnglish}
+						onShowEnglishChange={setShowEnglish}
 					/>
 					{category.phrases.length > 0 && (
 						<CardGrid>
@@ -81,7 +95,10 @@ export function MyPhraseDetail({ category }: Props) {
 										<PhraseCard
 											phrase={phrase}
 											hideThai={hideThai}
+											hideEnglish={hideEnglish}
 											hideMeaning={hideMeaning}
+											showThai={showThai}
+											showEnglish={showEnglish}
 											speechLang={category.speechLang}
 										/>
 									</PhraseDetailCardSelect>
@@ -93,10 +110,12 @@ export function MyPhraseDetail({ category }: Props) {
 						canStartSelected={canStartSelected}
 						hasPhrases={hasPhrases}
 						hideThai={hideThai}
+						hideEnglish={hideEnglish}
 						hideMeaning={hideMeaning}
 						onStartRandomLesson={startRandomLesson}
 						onStartAllLesson={startAllLesson}
 						onToggleHideThai={toggleHideThai}
+						onToggleHideEnglish={toggleHideEnglish}
 						onToggleHideMeaning={toggleHideMeaning}
 					/>
 				</Stack>

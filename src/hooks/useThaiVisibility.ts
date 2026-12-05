@@ -1,23 +1,28 @@
 import { useState } from 'react';
 
+type HiddenTarget = 'thai' | 'english' | 'meaning' | null;
+
 export function useThaiVisibility() {
-	const [hideThai, setHideThai] = useState(false);
-	const [hideMeaning, setHideMeaning] = useState(false);
+	const [hiddenTarget, setHiddenTarget] = useState<HiddenTarget>(null);
 
 	function toggleHideThai() {
-		setHideThai((current) => !current);
-		setHideMeaning(false);
+		setHiddenTarget((current) => (current === 'thai' ? null : 'thai'));
+	}
+
+	function toggleHideEnglish() {
+		setHiddenTarget((current) => (current === 'english' ? null : 'english'));
 	}
 
 	function toggleHideMeaning() {
-		setHideMeaning((current) => !current);
-		setHideThai(false);
+		setHiddenTarget((current) => (current === 'meaning' ? null : 'meaning'));
 	}
 
 	return {
-		hideThai,
-		hideMeaning,
+		hideThai: hiddenTarget === 'thai',
+		hideEnglish: hiddenTarget === 'english',
+		hideMeaning: hiddenTarget === 'meaning',
 		toggleHideThai,
+		toggleHideEnglish,
 		toggleHideMeaning
 	};
 }

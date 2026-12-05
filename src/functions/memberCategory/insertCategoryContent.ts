@@ -14,6 +14,7 @@ export async function insertCategoryContent(
 		user_id: userId,
 		category_id: categoryId,
 		phrase: phrase.phrase,
+		english: phrase.english,
 		meaning: phrase.meaning,
 		note: phrase.note,
 		sort_order: index
@@ -44,6 +45,7 @@ export async function insertCategoryContent(
 			user_id: userId,
 			phrase_id: phraseId,
 			word: word.word,
+			english: word.english,
 			meaning: word.meaning,
 			sort_order: wordIndex
 		}));

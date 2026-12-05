@@ -11,7 +11,7 @@ async function fetchPhraseRows(
 ): Promise<MyPhraseRow[] | null> {
 	const withNote = await supabase
 		.from('my_phrases')
-		.select('id,category_id,phrase,meaning,note,sort_order')
+		.select('id,category_id,phrase,english,meaning,note,sort_order')
 		.eq('category_id', categoryId)
 		.eq('user_id', userId)
 		.order('sort_order', { ascending: true })
@@ -27,7 +27,7 @@ async function fetchPhraseRows(
 
 	const withoutNote = await supabase
 		.from('my_phrases')
-		.select('id,category_id,phrase,meaning,sort_order')
+		.select('id,category_id,phrase,english,meaning,sort_order')
 		.eq('category_id', categoryId)
 		.eq('user_id', userId)
 		.order('sort_order', { ascending: true })
@@ -51,7 +51,7 @@ async function fetchWordsByPhraseIds(
 
 	const { data } = await supabase
 		.from('my_words')
-		.select('id,phrase_id,word,meaning,sort_order')
+		.select('id,phrase_id,word,english,meaning,sort_order')
 		.eq('user_id', userId)
 		.in('phrase_id', phraseIds)
 		.order('sort_order', { ascending: true })
@@ -96,11 +96,13 @@ export function mapPhraseRowsToFields(
 	return phraseRows.map((phrase) => ({
 		id: phrase.id,
 		phrase: phrase.phrase ?? '',
+		english: phrase.english ?? '',
 		meaning: phrase.meaning ?? '',
 		note: phrase.note ?? '',
 		words: (wordsByPhraseId.get(phrase.id) ?? []).map((word) => ({
 			id: word.id,
 			word: word.word ?? '',
+			english: word.english ?? '',
 			meaning: word.meaning ?? ''
 		}))
 	}));

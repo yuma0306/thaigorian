@@ -7,6 +7,7 @@ import type { MyPhraseRow, MyWordRow } from '@/types/database';
 function isSamePhrase(row: MyPhraseRow, phrase: NormalizedPhrase, sortOrder: number) {
 	return (
 		(row.phrase ?? '') === phrase.phrase &&
+		(row.english ?? '') === phrase.english &&
 		(row.meaning ?? '') === phrase.meaning &&
 		(row.note ?? '') === phrase.note &&
 		(row.sort_order ?? 0) === sortOrder
@@ -34,6 +35,7 @@ function diffOnePhrase(
 	const write = {
 		fieldId: phrase.fieldId,
 		phrase: phrase.phrase,
+		english: phrase.english,
 		meaning: phrase.meaning,
 		note: phrase.note,
 		sortOrder
