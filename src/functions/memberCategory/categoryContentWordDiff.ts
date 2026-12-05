@@ -5,6 +5,7 @@ import type { MyWordRow } from '@/types/database';
 function isSameWord(row: MyWordRow, word: NormalizedPhrase['words'][number], sortOrder: number) {
 	return (
 		(row.word ?? '') === word.word &&
+		(row.english ?? '') === word.english &&
 		(row.meaning ?? '') === word.meaning &&
 		(row.sort_order ?? 0) === sortOrder
 	);
@@ -27,6 +28,7 @@ export function diffWords(
 						{
 							phraseFieldId: phrase.fieldId,
 							word: word.word,
+							english: word.english,
 							meaning: word.meaning,
 							sortOrder
 						}
@@ -38,7 +40,15 @@ export function diffWords(
 				return [];
 			}
 
-			return [{ id: word.fieldId, word: word.word, meaning: word.meaning, sortOrder }];
+			return [
+				{
+					id: word.fieldId,
+					word: word.word,
+					english: word.english,
+					meaning: word.meaning,
+					sortOrder
+				}
+			];
 		})
 	};
 }

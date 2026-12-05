@@ -1,5 +1,24 @@
 .toolbar {
+	align-items: center;
 	display: flex;
-	justify-content: start;
+	flex-wrap: wrap;
+	justify-content: space-between;
 	width: 100%;
+	@media (min-width: 640px) {
+		gap: calc(var(--spacing-2) * 1px);
+	}
+	@media (max-width: 639px) {
+		gap: calc(var(--calc-sp) * var(--spacing-2));
+	}
+}
+
+.languageToggles {
+	align-items: center;
+	display: flex;
+	@media (min-width: 640px) {
+		gap: calc(var(--spacing-2) * 1px);
+	}
+	@media (max-width: 639px) {
+		gap: calc(var(--calc-sp) * var(--spacing-2));
+	}
 }

@@ -42,6 +42,7 @@ export function QuestionCard({
 					<ToggleRevealButton
 						label="Phrase"
 						expanded={showAnswer}
+						showLabel={false}
 						onClick={() => onShowAnswerChange(!showAnswer)}
 					/>
 					<ToggleDiffButton expanded={showDiff} onClick={() => onShowDiffChange(!showDiff)} />

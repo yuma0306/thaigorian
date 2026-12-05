@@ -16,6 +16,7 @@ export async function updatePhrases(
 				.from('my_phrases')
 				.update({
 					phrase: phrase.phrase,
+					english: phrase.english,
 					meaning: phrase.meaning,
 					note: phrase.note,
 					sort_order: phrase.sortOrder
@@ -40,6 +41,7 @@ export async function updateWords(
 				.from('my_words')
 				.update({
 					word: word.word,
+					english: word.english,
 					meaning: word.meaning,
 					sort_order: word.sortOrder
 				})

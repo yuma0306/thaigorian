@@ -5,7 +5,7 @@ import { Progress } from '@/components/Progress/Progress';
 import { QuestionCard } from '@/components/QuestionCard/QuestionCard';
 import { Stack } from '@/components/Stack/Stack';
 import { Typography } from '@/components/Typography/Typography';
-import { splitTrailingThaiParticles } from '@/functions/lesson';
+import { splitLessonTarget, type LessonMode } from '@/functions/lesson';
 import type { Phrase } from '@/types/database';
 import styles from './LessonQuizSection.module.css';
 
@@ -16,6 +16,7 @@ type Props = {
 	showAnswer: boolean;
 	showDiff: boolean;
 	speechLang: string;
+	lessonMode?: LessonMode;
 	onShowAnswerChange: (value: boolean) => void;
 	onShowDiffChange: (value: boolean) => void;
 	isCorrect: boolean;
@@ -33,6 +34,7 @@ export function LessonQuizSection({
 	showAnswer,
 	showDiff,
 	speechLang,
+	lessonMode = 'th',
 	onShowAnswerChange,
 	onShowDiffChange,
 	isCorrect,
@@ -42,7 +44,12 @@ export function LessonQuizSection({
 	onBack,
 	onSkip
 }: Props) {
-	const { core, particle } = splitTrailingThaiParticles(phrase.phrase);
+	const { core, particle } = splitLessonTarget(phrase, lessonMode);
+	const isEnglishMode = lessonMode === 'en';
+	const targetPhrase = isEnglishMode ? phrase.english : phrase.phrase;
+	const targetVoiceLang = isEnglishMode ? 'en-US' : speechLang;
+	const inputLang = isEnglishMode ? 'en' : 'th';
+	const inputPlaceholder = isEnglishMode ? 'Type English here' : 'Type Thai here';
 
 	return (
 		<Stack size={2} variant="section">
@@ -54,10 +61,10 @@ export function LessonQuizSection({
 			</Stack>
 			<QuestionCard
 				meaning={phrase.meaning}
-				phrase={phrase.phrase}
+				phrase={targetPhrase}
 				showAnswer={showAnswer}
 				showDiff={showDiff}
-				speechLang={speechLang}
+				speechLang={targetVoiceLang}
 				onShowAnswerChange={onShowAnswerChange}
 				onShowDiffChange={onShowDiffChange}
 			/>
@@ -67,14 +74,16 @@ export function LessonQuizSection({
 						isCorrect={isCorrect}
 						value={userInput}
 						onChange={(e) => onUserInputChange(e.target.value)}
-						placeholder="Type Thai here"
-						lang="th"
+						placeholder={inputPlaceholder}
+						lang={inputLang}
 						disabled={isCorrect}
 					/>
 				</div>
 				{particle && <span className={styles.particle}>{particle}</span>}
 			</div>
-			{showDiff && <PhraseDiff input={userInput} expected={core} particle={particle} />}
+			{showDiff && (
+				<PhraseDiff input={userInput} expected={core} particle={particle} lang={inputLang} />
+			)}
 			{isCorrect && (
 				<Button variant="button" color="success" onClick={onAdvance}>
 					Next

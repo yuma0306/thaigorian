@@ -14,6 +14,7 @@ export type MyPhraseRow = {
 	id: string;
 	category_id: string;
 	phrase: string | null;
+	english: string | null;
 	meaning: string | null;
 	note: string | null;
 	sort_order: number | null;
@@ -27,6 +28,7 @@ export type MyWordRow = {
 	id: string;
 	phrase_id: string;
 	word: string | null;
+	english: string | null;
 	meaning: string | null;
 	sort_order: number | null;
 };
@@ -46,15 +48,15 @@ export type MyPhraseSavedRow = {
 	sort_order: number;
 };
 
-/** アプリ共通: 用語（MyWordRow の word / meaning に対応、fieldId は JSON・UI 用の ID） */
+/** アプリ共通: 用語（MyWordRow の word / english / meaning に対応、fieldId は JSON・UI 用の ID） */
 type Word = {
 	fieldId: string;
-} & Partial<Pick<MyWordRow, 'word' | 'meaning'>>;
+} & Partial<Pick<MyWordRow, 'word' | 'english' | 'meaning'>>;
 
-/** アプリ共通: フレーズ（MyPhraseRow の phrase / meaning に対応） */
+/** アプリ共通: フレーズ（MyPhraseRow の phrase / english / meaning に対応） */
 export type Phrase = {
 	fieldId: string;
-} & Partial<Pick<MyPhraseRow, 'phrase' | 'meaning' | 'note'>> & {
+} & Partial<Pick<MyPhraseRow, 'phrase' | 'english' | 'meaning' | 'note'>> & {
 		words?: Word[];
 	};
 

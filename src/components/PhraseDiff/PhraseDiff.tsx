@@ -6,9 +6,10 @@ type Props = {
 	input: string;
 	expected: string;
 	particle?: string;
+	lang?: string;
 };
 
-export function PhraseDiff({ input, expected, particle }: Props) {
+export function PhraseDiff({ input, expected, particle, lang = 'th' }: Props) {
 	const parts = diffText(input, expected);
 
 	return (
@@ -16,7 +17,7 @@ export function PhraseDiff({ input, expected, particle }: Props) {
 			<Typography size={1} variant="p" color="dark" weight="bold" align="left">
 				Comparison
 			</Typography>
-			<p className={styles.diff} lang="th">
+			<p className={styles.diff} lang={lang}>
 				{parts.map((part, index) => (
 					<span key={index} data-type={part.type}>
 						{part.text}

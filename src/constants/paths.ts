@@ -11,7 +11,8 @@ export const paths = {
 	authCallback: '/auth/callback',
 	memberPhrasesDetail: (id: string) => `/member/phrases/${id}`,
 	myPhrase: (id: string) => `/my-phrases/${id}`,
-	myPhraseLesson: (id: string) => `/my-phrases/${id}/lesson`,
+	myPhraseLesson: (id: string, lang?: 'th' | 'en') =>
+		lang === 'en' ? `/my-phrases/${id}/lesson?lang=en` : `/my-phrases/${id}/lesson`,
 	phrase: (id: string) => `/phrases/${id}`,
 	phraseLesson: (id: string) => `/phrases/${id}/lesson`
 } as const;

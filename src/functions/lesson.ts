@@ -1,4 +1,7 @@
 import { normalizeThaiText } from '@/functions/normalizeThaiText';
+import type { Phrase } from '@/types/database';
+
+export type LessonMode = 'th' | 'en';
 
 export const maxLessonItems = 5;
 
@@ -26,7 +29,7 @@ function stripTrailingParticles(
 	return stripTrailingParticles(match.remaining, [match.particle, ...found]);
 }
 
-export function splitTrailingThaiParticles(phrase: string | null | undefined): {
+function splitTrailingThaiParticles(phrase: string | null | undefined): {
 	core: string;
 	particle: string;
 } {
@@ -40,6 +43,52 @@ export function splitTrailingThaiParticles(phrase: string | null | undefined): {
 		return { core: original, particle: '' };
 	}
 	return result;
+}
+
+function normalizeEnglishText(text: string): string {
+	return text.trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function splitTrailingEnglishPunctuation(phrase: string | null | undefined): {
+	core: string;
+	particle: string;
+} {
+	if (!phrase) {
+		return { core: '', particle: '' };
+	}
+
+	const trimmed = phrase.trimEnd();
+	const match = trimmed.match(/^(.*?)([.?]+)$/);
+	if (!match) {
+		return { core: trimmed, particle: '' };
+	}
+
+	const [, rawCore = '', particle = ''] = match;
+	const core = rawCore.trimEnd();
+	if (!core) {
+		return { core: trimmed, particle: '' };
+	}
+
+	return { core, particle };
+}
+
+export function getLessonTargetText(phrase: Phrase | undefined, mode: LessonMode): string {
+	if (!phrase) return '';
+	return mode === 'en' ? (phrase.english ?? '') : (phrase.phrase ?? '');
+}
+
+export function splitLessonTarget(phrase: Phrase | undefined, mode: LessonMode) {
+	const text = getLessonTargetText(phrase, mode);
+	return mode === 'en'
+		? splitTrailingEnglishPunctuation(text)
+		: splitTrailingThaiParticles(text);
+}
+
+export function isLessonInputMatch(input: string, expectedCore: string, mode: LessonMode): boolean {
+	if (!expectedCore) return false;
+	return mode === 'en'
+		? normalizeEnglishText(input) === normalizeEnglishText(expectedCore)
+		: normalizeThaiText(input) === expectedCore;
 }
 
 export const pickRandomItems = <T>(items: T[], max = maxLessonItems) => {

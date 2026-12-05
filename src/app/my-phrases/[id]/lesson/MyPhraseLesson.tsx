@@ -3,15 +3,17 @@
 import { LessonQuizSection } from '@/components/LessonQuizSection/LessonQuizSection';
 import { LessonResultSection } from '@/components/LessonResultSection/LessonResultSection';
 import { paths } from '@/constants/paths';
-import type { MyPhraseCategoryView } from '@/functions/myPhrases';
+import type { LessonMode } from '@/functions/lesson';
+import type { MyPhraseCategoryView } from '@/types/myPhrases';
 import { usePhraseLesson } from '@/hooks/usePhraseLesson';
 
 type Props = {
 	category: MyPhraseCategoryView;
+	lessonMode?: LessonMode;
 };
 
-export function MyPhraseLesson({ category }: Props) {
-	const lesson = usePhraseLesson('my-phrase', category.id, category.phrases);
+export function MyPhraseLesson({ category, lessonMode = 'th' }: Props) {
+	const lesson = usePhraseLesson('my-phrase', category.id, category.phrases, lessonMode);
 	if (!lesson.ready) return;
 	const currentPhrase = lesson.currentPhrase;
 	const showQuiz = Boolean(currentPhrase && !lesson.isFinished);
@@ -27,6 +29,7 @@ export function MyPhraseLesson({ category }: Props) {
 					showAnswer={lesson.showAnswer}
 					showDiff={lesson.showDiff}
 					speechLang={category.speechLang}
+					lessonMode={lessonMode}
 					onShowAnswerChange={lesson.handleShowAnswerChange}
 					onShowDiffChange={lesson.handleShowDiffChange}
 					isCorrect={lesson.isCorrect}

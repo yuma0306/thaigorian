@@ -36,8 +36,8 @@ export function PhraseFieldCardBody({
 		<Stack variant="div" size={1}>
 			<CategoryTextField
 				id={`phrase-${phraseId}`}
-				inputLabel="Phrase"
-				placeholder="Phrase"
+				inputLabel="Thai"
+				placeholder="Thai"
 				name={`phrases.${phraseIndex}.phrase`}
 				control={control}
 				labelAction={
@@ -55,9 +55,16 @@ export function PhraseFieldCardBody({
 				}
 			/>
 			<CategoryTextField
+				id={`english-${phraseId}`}
+				inputLabel="English"
+				placeholder="English"
+				name={`phrases.${phraseIndex}.english`}
+				control={control}
+			/>
+			<CategoryTextField
 				id={`meaning-${phraseId}`}
-				inputLabel="Meaning"
-				placeholder="Meaning"
+				inputLabel="Japanese"
+				placeholder="Japanese"
 				name={`phrases.${phraseIndex}.meaning`}
 				control={control}
 			/>

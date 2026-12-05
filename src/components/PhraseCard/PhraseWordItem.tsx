@@ -12,15 +12,26 @@ type Word = NonNullable<Phrase['words']>[number];
 type Props = {
 	word: Word;
 	hideThai: boolean;
+	hideEnglish: boolean;
 	hideMeaning: boolean;
+	showThai?: boolean;
+	showEnglish?: boolean;
 	voiceLang: string;
 };
 
-export function PhraseWordItem({ word, hideThai, hideMeaning, voiceLang }: Props) {
+export function PhraseWordItem({
+	word,
+	hideThai,
+	hideEnglish,
+	hideMeaning,
+	showThai = true,
+	showEnglish = true,
+	voiceLang
+}: Props) {
 	return (
 		<ListItem symbol="none">
 			<Stack size={1} variant="div">
-				{word.word && (
+				{showThai && word.word && (
 					<FlexColumn gap={1} variant="div" alignItems="center" justifyContent="start">
 						<MaskedThaiText hidden={hideThai}>
 							<Typography size={2} variant="span" color="primary" weight="bold" align="left">
@@ -31,6 +42,17 @@ export function PhraseWordItem({ word, hideThai, hideMeaning, voiceLang }: Props
 						<CopyButton text={word.word} />
 					</FlexColumn>
 				)}
+				{showEnglish && word.english && (
+					<FlexColumn gap={1} variant="div" alignItems="center" justifyContent="start">
+						<MaskedThaiText hidden={hideEnglish}>
+							<Typography size={2} variant="span" color="primary" weight="bold" align="left">
+								{word.english}
+							</Typography>
+						</MaskedThaiText>
+						<ActiveVoiceButton text={word.english} lang="en-US" />
+						<CopyButton text={word.english} />
+					</FlexColumn>
+				)}
 				{word.meaning && (
 					<FlexColumn gap={1} variant="div" alignItems="center" justifyContent="start">
 						<MaskedThaiText hidden={hideMeaning}>
@@ -38,7 +60,6 @@ export function PhraseWordItem({ word, hideThai, hideMeaning, voiceLang }: Props
 								{word.meaning}
 							</Typography>
 						</MaskedThaiText>
-						<ActiveVoiceButton text={word.meaning} lang="en-US" />
 						<CopyButton text={word.meaning} />
 					</FlexColumn>
 				)}
