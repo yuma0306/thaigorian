@@ -15,7 +15,12 @@ import { Stack } from '@/components/Stack/Stack';
 import { Typography } from '@/components/Typography/Typography';
 import { paths } from '@/constants/paths';
 import type { MyPhraseCategoryView } from '@/types/myPhrases';
-import { allLessonIndices, allPhraseIndices, pickRandomIndices } from '@/functions/lesson';
+import {
+	allLessonIndices,
+	getLessonTargetText,
+	pickRandomIndices,
+	type LessonMode
+} from '@/functions/lesson';
 import { saveLessonIndices } from '@/functions/lessonSession';
 import { usePhraseSelection } from '@/hooks/usePhraseSelection';
 import { useThaiVisibility } from '@/hooks/useThaiVisibility';
@@ -29,6 +34,7 @@ export function MyPhraseDetail({ category }: Props) {
 	const router = useRouter();
 	const [showThai, setShowThai] = useState(true);
 	const [showEnglish, setShowEnglish] = useState(true);
+	const [lessonMode, setLessonMode] = useState<LessonMode>('th');
 	const {
 		hideThai,
 		hideEnglish,
@@ -39,23 +45,25 @@ export function MyPhraseDetail({ category }: Props) {
 	} = useThaiVisibility();
 	const { selectedIndices, allSelected, isSelected, togglePhrase, setAllPhrasesSelected } =
 		usePhraseSelection(category.phrases.length);
-	const canStartSelected = selectedIndices.length > 0;
-	const hasPhrases = category.phrases.length > 0;
+	const hasEnglishPhrases = category.phrases.some((phrase) => Boolean(phrase.english?.trim()));
+	const targetIndices = category.phrases.flatMap((phrase, index) =>
+		getLessonTargetText(phrase, lessonMode).trim() ? [index] : []
+	);
+	const targetIndexSet = new Set(targetIndices);
+	const selectedTargetIndices = selectedIndices.filter((index) => targetIndexSet.has(index));
+	const canStartSelected = selectedTargetIndices.length > 0;
+	const hasPhrases = targetIndices.length > 0;
 
 	function startRandomLesson() {
 		if (!hasPhrases) return;
-		saveLessonIndices(
-			'my-phrase',
-			category.id,
-			pickRandomIndices(allPhraseIndices(category.phrases.length))
-		);
-		router.push(paths.myPhraseLesson(category.id));
+		saveLessonIndices('my-phrase', category.id, pickRandomIndices(targetIndices));
+		router.push(paths.myPhraseLesson(category.id, lessonMode));
 	}
 
 	function startAllLesson() {
 		if (!canStartSelected) return;
-		saveLessonIndices('my-phrase', category.id, allLessonIndices(selectedIndices));
-		router.push(paths.myPhraseLesson(category.id));
+		saveLessonIndices('my-phrase', category.id, allLessonIndices(selectedTargetIndices));
+		router.push(paths.myPhraseLesson(category.id, lessonMode));
 	}
 
 	return (
@@ -109,9 +117,12 @@ export function MyPhraseDetail({ category }: Props) {
 					<PhraseDetailStickyBar
 						canStartSelected={canStartSelected}
 						hasPhrases={hasPhrases}
+						hasEnglishPhrases={hasEnglishPhrases}
 						hideThai={hideThai}
 						hideEnglish={hideEnglish}
 						hideMeaning={hideMeaning}
+						lessonMode={lessonMode}
+						onLessonModeChange={setLessonMode}
 						onStartRandomLesson={startRandomLesson}
 						onStartAllLesson={startAllLesson}
 						onToggleHideThai={toggleHideThai}

@@ -6,10 +6,12 @@ import { Crumbs } from '@/components/Crumbs/Crumbs';
 
 type Props = {
 	params: Promise<{ id: string }>;
+	searchParams: Promise<{ lang?: string }>;
 };
 
-export default async function MyPhraseLessonPage({ params }: Props) {
-	const { id } = await params;
+export default async function MyPhraseLessonPage({ params, searchParams }: Props) {
+	const [{ id }, { lang }] = await Promise.all([params, searchParams]);
+	const lessonMode = lang === 'en' ? 'en' : 'th';
 	const category = await requireMyPhraseCategory(id);
 
 	return (
@@ -17,10 +19,10 @@ export default async function MyPhraseLessonPage({ params }: Props) {
 			<Crumbs
 				items={[
 					{ text: category.title, href: paths.myPhrase(category.id) },
-					{ text: 'Lesson', href: paths.myPhraseLesson(category.id) }
+					{ text: 'Lesson', href: paths.myPhraseLesson(category.id, lessonMode) }
 				]}
 			/>
-			<MyPhraseLesson category={category} />
+			<MyPhraseLesson category={category} lessonMode={lessonMode} />
 		</Inner>
 	);
 }
