@@ -1,6 +1,7 @@
 import { getPhraseCollectionSummaries } from '@/functions/phraseCollections';
 import { getMyPhraseCategorySummaries } from '@/functions/myPhrases';
-import { SpeechLangCardImageList } from '@/components/SpeechLangCardImageList/SpeechLangCardImageList';
+import { CardImage } from '@/components/CardImage/CardImage';
+import { CardImageList } from '@/components/CardImageList/CardImageList';
 import { Stack } from '@/components/Stack/Stack';
 import { Typography } from '@/components/Typography/Typography';
 import { paths } from '@/constants/paths';
@@ -21,12 +22,16 @@ export default async function HomePage() {
 							My Phrases
 						</Typography>
 						{myPhraseCategories.length > 0 && (
-							<SpeechLangCardImageList
-								items={myPhraseCategories.map((item) => ({
-									...item,
-									href: paths.myPhrase(item.id)
-								}))}
-							/>
+							<CardImageList>
+								{myPhraseCategories.map((item) => (
+									<CardImage
+										key={item.id}
+										id={item.id}
+										href={paths.myPhrase(item.id)}
+										title={item.title}
+									/>
+								))}
+							</CardImageList>
 						)}
 					</Stack>
 				)}
@@ -35,12 +40,16 @@ export default async function HomePage() {
 						Phrases
 					</Typography>
 					{phraseCollections.length > 0 && (
-						<SpeechLangCardImageList
-							items={phraseCollections.map((item) => ({
-								...item,
-								href: paths.phrase(item.id)
-							}))}
-						/>
+						<CardImageList>
+							{phraseCollections.map((item) => (
+								<CardImage
+									key={item.id}
+									id={item.id}
+									href={paths.phrase(item.id)}
+									title={item.title}
+								/>
+							))}
+						</CardImageList>
 					)}
 				</Stack>
 			</Stack>

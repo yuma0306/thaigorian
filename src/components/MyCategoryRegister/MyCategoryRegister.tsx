@@ -2,7 +2,6 @@
 
 import { CategoryDeleteButton } from '@/components/CategoryDeleteButton/CategoryDeleteButton';
 import { CategoryRegisterActions } from '@/components/CategoryRegisterActions/CategoryRegisterActions';
-import { CategorySpeechLangSelect } from '@/components/CategorySpeechLangSelect/CategorySpeechLangSelect';
 import { CategoryTextField } from '@/components/CategoryTextField/CategoryTextField';
 import { Crumbs } from '@/components/Crumbs/Crumbs';
 import { Inner } from '@/components/Inner/Inner';
@@ -75,7 +74,6 @@ export function MyCategoryRegister(props: MyCategoryRegisterProps) {
 									) : undefined
 								}
 							/>
-							<CategorySpeechLangSelect control={control} />
 							<PhraseRepeaterSection
 								control={control}
 								phraseFields={registerForm.phraseFields}

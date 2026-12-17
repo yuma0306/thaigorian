@@ -22,6 +22,7 @@ import {
 	type LessonMode
 } from '@/functions/lesson';
 import { saveLessonIndices } from '@/functions/lessonSession';
+import { useAutoPlayPhrases } from '@/hooks/useAutoPlayPhrases';
 import { usePhraseSelection } from '@/hooks/usePhraseSelection';
 import { useThaiVisibility } from '@/hooks/useThaiVisibility';
 import { CardGrid } from '@/components/CardGrid/CardGrid';
@@ -45,6 +46,12 @@ export function MyPhraseDetail({ category }: Props) {
 	} = useThaiVisibility();
 	const { selectedIndices, allSelected, isSelected, togglePhrase, setAllPhrasesSelected } =
 		usePhraseSelection(category.phrases.length);
+	const { isAutoPlaying, playingIndex, toggleAutoPlay } = useAutoPlayPhrases({
+		phrases: category.phrases,
+		speechLang: category.speechLang,
+		showThai,
+		showEnglish
+	});
 	const hasEnglishPhrases = category.phrases.some((phrase) => Boolean(phrase.english?.trim()));
 	const targetIndices = category.phrases.flatMap((phrase, index) =>
 		getLessonTargetText(phrase, lessonMode).trim() ? [index] : []
@@ -89,7 +96,7 @@ export function MyPhraseDetail({ category }: Props) {
 								<Card
 									key={`${phrase.fieldId}-${index}`}
 									variant="li"
-									borderColor="gray"
+									borderColor={playingIndex === index ? 'primary' : 'gray'}
 									hasBorderLeft={false}
 									hasRelative
 								>
@@ -118,11 +125,13 @@ export function MyPhraseDetail({ category }: Props) {
 						canStartSelected={canStartSelected}
 						hasPhrases={hasPhrases}
 						hasEnglishPhrases={hasEnglishPhrases}
+						isAutoPlaying={isAutoPlaying}
 						hideThai={hideThai}
 						hideEnglish={hideEnglish}
 						hideMeaning={hideMeaning}
 						lessonMode={lessonMode}
 						onLessonModeChange={setLessonMode}
+						onToggleAutoPlay={toggleAutoPlay}
 						onStartRandomLesson={startRandomLesson}
 						onStartAllLesson={startAllLesson}
 						onToggleHideThai={toggleHideThai}

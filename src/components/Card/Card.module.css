@@ -11,6 +11,9 @@
 	&[data-border-color='warning'] {
 		border-color: var(--color-warning);
 	}
+	&[data-border-color='primary'] {
+		border-color: var(--color-primary);
+	}
 	&[data-has-relative='true'] {
 		position: relative;
 	}

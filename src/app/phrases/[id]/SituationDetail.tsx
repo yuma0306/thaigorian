@@ -15,6 +15,7 @@ import { Crumbs } from '@/components/Crumbs/Crumbs';
 import { PhraseDetailCardSelect } from '@/components/PhraseDetailCardSelect/PhraseDetailCardSelect';
 import { PhraseDetailStickyBar } from '@/components/PhraseDetailStickyBar/PhraseDetailStickyBar';
 import { PhraseDetailToolbar } from '@/components/PhraseDetailToolbar/PhraseDetailToolbar';
+import { useAutoPlayPhrases } from '@/hooks/useAutoPlayPhrases';
 import { usePhraseSelection } from '@/hooks/usePhraseSelection';
 import { useThaiVisibility } from '@/hooks/useThaiVisibility';
 
@@ -30,6 +31,10 @@ export function SituationDetail({ collection }: Props) {
 	const canStartSelected = selectedIndices.length > 0;
 	const hasPhrases = collection.phrases.length > 0;
 	const speechLang = resolveSpeechLang(collection.speechLang);
+	const { isAutoPlaying, playingIndex, toggleAutoPlay } = useAutoPlayPhrases({
+		phrases: collection.phrases,
+		speechLang
+	});
 
 	function startRandomLesson() {
 		if (!hasPhrases) return;
@@ -64,7 +69,7 @@ export function SituationDetail({ collection }: Props) {
 							<Card
 								key={`${phrase.fieldId}-${index}`}
 								variant="li"
-								borderColor="gray"
+								borderColor={playingIndex === index ? 'primary' : 'gray'}
 								hasBorderLeft
 								hasRelative
 							>
@@ -81,7 +86,9 @@ export function SituationDetail({ collection }: Props) {
 				<PhraseDetailStickyBar
 					canStartSelected={canStartSelected}
 					hasPhrases={hasPhrases}
+					isAutoPlaying={isAutoPlaying}
 					hideThai={hideThai}
+					onToggleAutoPlay={toggleAutoPlay}
 					onStartRandomLesson={startRandomLesson}
 					onStartAllLesson={startAllLesson}
 					onToggleHideThai={toggleHideThai}

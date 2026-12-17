@@ -4,7 +4,7 @@ import styles from './Card.module.css';
 type Variant = 'li' | 'div';
 
 type Props = HTMLAttributes<HTMLElement> & {
-	borderColor: 'gray' | 'success' | 'warning';
+	borderColor: 'gray' | 'success' | 'warning' | 'primary';
 	hasBorderLeft: boolean;
 	variant: Variant;
 	children: ReactNode;
