@@ -1,4 +1,5 @@
-import { SpeechLangCardImageList } from '@/components/SpeechLangCardImageList/SpeechLangCardImageList';
+import { CardImage } from '@/components/CardImage/CardImage';
+import { CardImageList } from '@/components/CardImageList/CardImageList';
 import { paths } from '@/constants/paths';
 import type { MyCategoryListItem } from '@/types/database';
 
@@ -8,13 +9,15 @@ type Props = {
 
 export function MemberCategoryList({ categories }: Props) {
 	return (
-		<SpeechLangCardImageList
-			items={categories.map((category) => ({
-				id: category.id,
-				title: category.title ?? 'Untitled',
-				href: paths.memberPhrasesDetail(category.id),
-				speechLang: category.speechLang
-			}))}
-		/>
+		<CardImageList>
+			{categories.map((category) => (
+				<CardImage
+					key={category.id}
+					id={category.id}
+					href={paths.memberPhrasesDetail(category.id)}
+					title={category.title ?? 'Untitled'}
+				/>
+			))}
+		</CardImageList>
 	);
 }

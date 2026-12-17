@@ -1,4 +1,6 @@
 import { Button } from '@/components/Button/Button';
+import { PlayIcon } from '@/components/Icon/PlayIcon';
+import { StopIcon } from '@/components/Icon/StopIcon';
 import { ScrollToEdgeButton } from '@/components/ScrollToEdgeButton/ScrollToEdgeButton';
 import { ToggleRevealButton } from '@/components/ToggleRevealButton/ToggleRevealButton';
 import { maxLessonItems, type LessonMode } from '@/functions/lesson';
@@ -8,11 +10,13 @@ type Props = {
 	canStartSelected: boolean;
 	hasPhrases: boolean;
 	hasEnglishPhrases?: boolean;
+	isAutoPlaying?: boolean;
 	hideThai: boolean;
 	hideEnglish?: boolean;
 	hideMeaning?: boolean;
 	lessonMode?: LessonMode;
 	onLessonModeChange?: (mode: LessonMode) => void;
+	onToggleAutoPlay?: () => void;
 	onStartRandomLesson: () => void;
 	onStartAllLesson: () => void;
 	onToggleHideThai: () => void;
@@ -24,11 +28,13 @@ export function PhraseDetailStickyBar({
 	canStartSelected,
 	hasPhrases,
 	hasEnglishPhrases = true,
+	isAutoPlaying = false,
 	hideThai,
 	hideEnglish = false,
 	hideMeaning = false,
 	lessonMode = 'th',
 	onLessonModeChange,
+	onToggleAutoPlay,
 	onStartRandomLesson,
 	onStartAllLesson,
 	onToggleHideThai,
@@ -38,6 +44,20 @@ export function PhraseDetailStickyBar({
 	return (
 		<div className={styles.stickyBar}>
 			<div className={styles.toggles}>
+				{onToggleAutoPlay && (
+					<button
+						type="button"
+						className={styles.autoPlayButton}
+						data-active={isAutoPlaying}
+						aria-pressed={isAutoPlaying}
+						aria-label={isAutoPlaying ? 'Stop listening' : 'Listen all'}
+						title={isAutoPlaying ? 'Stop listening' : 'Listen all'}
+						disabled={!hasPhrases}
+						onClick={onToggleAutoPlay}
+					>
+						{isAutoPlaying ? <StopIcon /> : <PlayIcon />}
+					</button>
+				)}
 				<ScrollToEdgeButton direction="top" />
 				<ScrollToEdgeButton direction="bottom" />
 				<ToggleRevealButton label="TH" expanded={!hideThai} onClick={onToggleHideThai} />
